@@ -1,1 +1,107 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#153b2b">
+
+    <title>Secret Santa | Gift Exchange</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Supabase JavaScript library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="container">
+
+        <div class="decoration">🎄 ✨ 🎁</div>
+
+        <header>
+            <p class="eyebrow">A LITTLE MAGIC THIS CHRISTMAS</p>
+            <h1>Secret Santa</h1>
+            <p class="subtitle">
+                Five friends. Five surprises. One magical exchange.
+            </p>
+        </header>
+
+        <section class="card" id="drawCard">
+
+            <div class="gift-icon">🎁</div>
+
+            <h2>Who's drawing today?</h2>
+
+            <p class="description">
+                Select your name and enter your personal PIN
+                to discover who you'll be gifting.
+            </p>
+
+            <form id="drawForm">
+
+                <label for="participant">Your Name</label>
+
+                <select id="participant" required>
+                    <option value="">Select your name</option>
+                    <option value="Noelle">Noelle</option>
+                    <option value="Jimwell">Jimwell</option>
+                    <option value="Fred">Fred</option>
+                    <option value="JM">JM</option>
+                    <option value="Zaren">Zaren</option>
+                </select>
+
+                <label for="pin">Your Personal PIN</label>
+
+                <input
+                    type="password"
+                    id="pin"
+                    placeholder="Enter your 8-digit PIN"
+                    inputmode="numeric"
+                    pattern="[0-9]{8}"
+                    maxlength="8"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="drawButton">
+                    Draw My Receiver 🎁
+                </button>
+
+            </form>
+
+            <p id="statusMessage" class="status" role="status" aria-live="polite"></p>
+
+        </section>
+
+        <section class="card result-card hidden" id="resultCard">
+
+            <div class="gift-icon">🎉</div>
+
+            <p class="eyebrow">YOUR SECRET RECEIVER IS...</p>
+
+            <h2 id="receiverName">Someone Special</h2>
+
+            <p class="description">
+                Time to prepare a wonderful surprise!
+                Remember, keep your receiver a secret. 🤫
+            </p>
+
+            <button id="hideButton" class="secondary-button" type="button">
+                Hide My Result
+            </button>
+
+        </section>
+
+        <footer>
+            <p>Made with ❤️ for our little Christmas celebration.</p>
+            <p>Keep the surprise alive! 🎄</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
+
